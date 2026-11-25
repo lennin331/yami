@@ -67,26 +67,104 @@ public class App {
                         <button type="submit">Search</button>
                     </form>
             """.formatted(escapeHtml(query), escapeHtml(query)));
+        
+html.append("""
+    <div class="results-layout">
 
-        if (results.isEmpty()) {
-            html.append("<p>No results found.</p>");
-        } else {
-            for (SearchResult r : results) {
-                html.append("""
-                    <div class="result-item">
-                        <a class="result-title" href="%s">%s</a>
-                        <div class="result-url">%s <span class="result-engine">[%s]</span></div>
-                        <p class="result-snippet">%s</p>
-                    </div>
-                    """.formatted(
-                        escapeHtml(r.url()),
-                        escapeHtml(r.title()),
-                        escapeHtml(r.url()),
-                        escapeHtml(r.engine()),
-                        escapeHtml(r.snippet())
-                    ));
-            }
-        }
+        <section class="results-column">
+    """);
+
+if (results.isEmpty()) {
+    html.append("<p>No results found.</p>");
+} else {
+    for (SearchResult r : results) {
+        html.append("""
+            <div class="result-item">
+                <a class="result-title" href="%s">%s</a>
+                <div class="result-url">%s
+                    <span class="result-engine">[%s]</span>
+                </div>
+                <p class="result-snippet">%s</p>
+            </div>
+            """.formatted(
+                escapeHtml(r.url()),
+                escapeHtml(r.title()),
+                escapeHtml(r.url()),
+                escapeHtml(r.engine()),
+                escapeHtml(r.snippet())
+            ));
+    }
+}
+
+html.append("""
+        </section>
+
+        <aside class="stats-panel">
+            <h3>Engine Statistics</h3>
+            <p class="stats-subtitle">Search distribution & ranking</p>
+
+            <div class="stat-total">
+                <span>Total indexed appearances</span>
+                <strong>1,284</strong>
+            </div>
+
+            <div class="engine-stat">
+                <div class="engine-heading">
+                    <span>Google</span><span>42%</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width:42%"></div>
+                </div>
+                <div class="engine-details">
+                    <span>Frequency: 538</span>
+                    <span>Avg. rank: #2.4</span>
+                </div>
+            </div>
+
+            <div class="engine-stat">
+                <div class="engine-heading">
+                    <span>DuckDuckGo</span><span>31%</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width:31%"></div>
+                </div>
+                <div class="engine-details">
+                    <span>Frequency: 398</span>
+                    <span>Avg. rank: #3.1</span>
+                </div>
+            </div>
+
+            <div class="engine-stat">
+                <div class="engine-heading">
+                    <span>Yandex</span><span>19%</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width:19%"></div>
+                </div>
+                <div class="engine-details">
+                    <span>Frequency: 244</span>
+                    <span>Avg. rank: #4.7</span>
+                </div>
+            </div>
+
+            <div class="engine-stat">
+                <div class="engine-heading">
+                    <span>SerpAPI</span><span>8%</span>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width:8%"></div>
+                </div>
+                <div class="engine-details">
+                    <span>Frequency: 104</span>
+                    <span>Avg. rank: #1.8</span>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+    """);
+
 
         html.append("</main></body></html>");
 
